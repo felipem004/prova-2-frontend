@@ -1,0 +1,9 @@
+.env
+node_modules/
+public/
+storage/books/*
+storage/users/*
+!storage/books/.gitkeep
+!storage/users/.gitkeep
+logs/nginx/*
+!logs/nginx/.gitkeep
