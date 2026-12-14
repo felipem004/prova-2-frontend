@@ -1,5 +1,4 @@
 import { createEvent } from '../../../utils/event.js'
-import jwt from 'jsonwebtoken'
 import BookAuthorService from '../../Services/BookAuthorService.js'
 
 export default createEvent({
@@ -8,11 +7,9 @@ export default createEvent({
         const bookId = Number(payload?.bookId)
         if (!bookId) return
 
-        // userId já vem do socket.data, populado no handshake
         const userId = context.socket.data.userId
         const name = context.socket.data.name ?? `user_${userId}`
 
-        // Só entra quem tem o livro na estante (relação 1×N: id_user = userId)
         const hasBook = await BookAuthorService.userHasBook(userId, bookId)
         if (!hasBook) {
             context.socket.emit('chat:error', { error: 'Você não tem este livro na sua estante' })
@@ -21,6 +18,9 @@ export default createEvent({
 
         context.socket.data.bookId = bookId
         context.socket.data.name = name
+
+        // Entra na sala do Socket.IO para broadcasts direcionados
+        context.socket.join(`room-${bookId}`)
 
         await context.notify('chat:joined', {
             bookId,

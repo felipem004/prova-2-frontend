@@ -25,5 +25,13 @@ export default (() => {
     }
     const del = async (key) => { await connect(); return client.del(key) }
 
-    return { get, set, del }
+    // Apaga todas as chaves que casam com o padrão (ex.: "books:user:1:*")
+    const delPattern = async (pattern) => {
+        await connect()
+        const keys = await client.keys(pattern)
+        if (keys.length === 0) return 0
+        return client.del(keys)
+    }
+
+    return { get, set, del, delPattern }
 })()

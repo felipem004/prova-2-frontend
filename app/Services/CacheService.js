@@ -17,8 +17,12 @@ async function setList(key, data, ttl = DEFAULT_TTL) {
     return redis.set(key, JSON.stringify(data), ttl)
 }
 
+// Aceita chave exata ou padrão com * (ex.: "books:user:1:*")
 async function invalidate(key) {
-    return redis.del(key)
+    if (!key.includes('*')) {
+        return redis.del(key)
+    }
+    return redis.delPattern(key)
 }
 
 export default { getList, setList, invalidate }
