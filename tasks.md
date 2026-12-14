@@ -194,7 +194,7 @@ Sala do chat: `Book` (só entra quem tem o livro na estante)
 
 ## Bloco 16 — Entrega
 
-- [x] **16.1** `README.md` escrito na raiz
+- [x] **16.1** `README.md` escrito na raiz (3 integrantes)
 - [ ] **16.2** Testar o README numa pasta limpa seguindo só ele, linha por linha
 - [ ] **16.3** Confirmar que o repositório está público e acessível sem login
 - [ ] **16.4** Fazer `git push origin main`
@@ -202,4 +202,20 @@ Sala do chat: `Book` (só entra quem tem o livro na estante)
   - Branch: `3225014-prova-2`
   - Diretório: `3225014-prova-2/entrega.md`
   - Título: `PROVA-2 · 3225014 · Felipe Gomes Mariano`
+  - `entrega.md`:
+    ```
+    Repositório: https://github.com/felipem004/prova-2-frontend
+
+    Integrante 1
+    Nome: Felipe Gomes Mariano
+    RA: 3225014
+
+    Integrante 2
+    Nome: Maximus Ponciano
+    RA: 6325066
+
+    Integrante 3
+    Nome: Matheus Mantovani
+    RA: 1120245
+    ```
 - [ ] **16.6** Confirmar que o PR foi aberto **antes de 15/12/2026 às 23:59:59**

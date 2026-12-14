@@ -5,6 +5,8 @@
 | Integrante | Nome | RA | GitHub | O que fez |
 |---|---|---|---|---|
 | 1 | Felipe Gomes Mariano | 3225014 | https://github.com/felipem004 | Projeto completo: arquitetura, backend, frontend, Docker |
+| 2 | Maximus Ponciano | 6325066 | — | Integrante do grupo |
+| 3 | Matheus Mantovani | 1120245 | — | Integrante do grupo |
 
 ## Tema
 
