@@ -211,10 +211,6 @@ Sala do chat: `Book` (só entra quem tem o livro na estante)
     RA: 3225014
 
     Integrante 2
-    Nome: Maximus Ponciano
-    RA: 6325066
-
-    Integrante 3
     Nome: Matheus Mantovani
     RA: 1120245
     ```

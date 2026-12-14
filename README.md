@@ -5,8 +5,7 @@
 | Integrante | Nome | RA | GitHub | O que fez |
 |---|---|---|---|---|
 | 1 | Felipe Gomes Mariano | 3225014 | https://github.com/felipem004 | Arquitetura geral, Docker, entrypoints, websocket, MCP, frontend completo (9 views React+TS) |
-| 2 | Maximus Ponciano | 6325066 | — | Configuração do Docker Compose, redes edge/data, Prometheus, Grafana e observabilidade |
-| 3 | Matheus Mantovani | 1120245 | — | Models e migrations (users, books, authors, book_authors, messages); seed de dados; Services de Author e BookAuthor; Controllers do CRUD de autores e relação N×N |
+| 2 | Matheus Mantovani | 1120245 | — | Models e migrations (users, books, authors, book_authors, messages); seed de dados; Services de Author e BookAuthor; Controllers do CRUD de autores e relação N×N |
 
 ## Tema
 
