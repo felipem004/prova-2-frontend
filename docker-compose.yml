@@ -13,14 +13,13 @@ services:
     depends_on: [nodeweb-container, nodewebsocket-container]
     networks: [edge-network]
 
-  # ── VITE COMPILER (escreve no volume; sem nenhuma rede) ─────────────
+  # ── VITE COMPILER (escreve no volume; sem rede) ──────────────────────
   nodevitecompiler-container:
     build:
       context: .
       dockerfile: docker/node24-vite-compiler/Dockerfile
     volumes:
       - public-volume:/app/public
-      - ./resources:/app/resources
     environment:
       - IS_CONTAINER=TRUE
     network_mode: none
@@ -32,9 +31,7 @@ services:
       dockerfile: docker/node-web/Dockerfile
     env_file: [.env]
     volumes:
-      - .:/app
       - public-volume:/app/public
-      - nodemodules-volume:/app/node_modules
       - ./storage:/app/storage
     depends_on: [postgres-container, elasticsearch-container, rabbitmq-container, redis-container]
     environment:
@@ -60,9 +57,6 @@ services:
       dockerfile: docker/node-websocket/Dockerfile
     command: ["--exchange", "notifications", "--port", "3001"]
     env_file: [.env]
-    volumes:
-      - .:/app
-      - nodemodules-volume:/app/node_modules
     depends_on: [rabbitmq-container]
     environment:
       RABBITMQ_HOST: rabbitmq_host
@@ -81,9 +75,6 @@ services:
       dockerfile: docker/node-worker/Dockerfile
     command: ["--queue", "sync-elastic"]
     env_file: [.env]
-    volumes:
-      - .:/app
-      - nodemodules-volume:/app/node_modules
     depends_on: [postgres-container, rabbitmq-container, elasticsearch-container]
     environment:
       POSTGRES_HOST: postgres_host
@@ -104,9 +95,6 @@ services:
       dockerfile: docker/node-worker/Dockerfile
     command: ["--queue", "save-message"]
     env_file: [.env]
-    volumes:
-      - .:/app
-      - nodemodules-volume:/app/node_modules
     depends_on: [postgres-container, rabbitmq-container]
     environment:
       POSTGRES_HOST: postgres_host
@@ -124,9 +112,6 @@ services:
       context: .
       dockerfile: docker/node-command/Dockerfile
     env_file: [.env]
-    volumes:
-      - .:/app
-      - nodemodules-volume:/app/node_modules
     depends_on: [postgres-container, elasticsearch-container, rabbitmq-container]
     environment:
       POSTGRES_HOST: postgres_host
@@ -139,16 +124,13 @@ services:
       data-network:
         aliases: [nodecommand_host]
 
-  # ── NODE MCP (ponte data; porta publicada para o harness) ─────────────
+  # ── NODE MCP (ponte edge+data; porta publicada para o harness) ────────
   nodemcp-container:
     build:
       context: .
       dockerfile: docker/node-mcp/Dockerfile
     command: ["--transport", "http", "--port", "3003"]
     env_file: [.env]
-    volumes:
-      - .:/app
-      - nodemodules-volume:/app/node_modules
     depends_on: [postgres-container]
     environment:
       POSTGRES_HOST: postgres_host
@@ -173,7 +155,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       TZ: America/Sao_Paulo
     volumes:
-      - postgres-volume:/var/lib/postgresql/data
+      - postgres-volume:/var/lib/postgresql
     networks:
       data-network:
         aliases: [postgres_host]
@@ -183,7 +165,7 @@ services:
     image: rabbitmq:3.13.1-management-alpine
     restart: unless-stopped
     ports:
-      - "15672:15672"   # painel de gerenciamento (justificativa no README)
+      - "15672:15672"
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
@@ -217,17 +199,18 @@ services:
 
   # ── PROMETHEUS (somente data-network) ────────────────────────────────
   prometheus-container:
-    image: prom/prometheus:v3.5.0
+    build:
+      context: .
+      dockerfile: docker/prometheus/Dockerfile
     restart: unless-stopped
     depends_on: [nodeweb-container]
     volumes:
-      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
       - prometheus-volume:/prometheus
     networks:
       data-network:
         aliases: [prometheus_host]
 
-  # ── GRAFANA (ponte edge+data: lê Prometheus e exibe no navegador) ─────
+  # ── GRAFANA (ponte edge+data) ─────────────────────────────────────────
   grafana-container:
     image: grafana/grafana:12.1.0
     restart: unless-stopped
@@ -257,7 +240,6 @@ networks:
     driver: bridge
 
 volumes:
-  nodemodules-volume:
   public-volume:
   postgres-volume:
   elastic-volume:

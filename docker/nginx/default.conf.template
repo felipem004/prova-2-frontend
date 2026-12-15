@@ -1,27 +1,19 @@
-upstream websocket_servers {
-    server nodewebsocket_host:3001;
-}
-
 server {
     listen ${NGINX_PORT};
     root /var/www/public;
     index index.html;
     client_max_body_size 100M;
 
+    # Resolve nomes internos dinamicamente (evita falha se o upstream ainda não está de pé)
+    resolver 127.0.0.11 valid=5s;
+
     location = /metrics {
         return 404;
     }
 
-    location = /api/metrics {
-        return 404;
-    }
-
-    location / {
-        try_files $uri $uri/ $uri.html @node;
-    }
-
     location /socket.io/ {
-        proxy_pass http://websocket_servers;
+        set $ws_upstream http://nodewebsocket_host:3001;
+        proxy_pass $ws_upstream;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
@@ -32,8 +24,9 @@ server {
     }
 
     location /api/ {
+        set $api_upstream http://nodeweb_host:3000;
         rewrite ^/api/(.*) /$1 break;
-        proxy_pass http://nodeweb_host:3000;
+        proxy_pass $api_upstream;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -41,8 +34,13 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 
+    location / {
+        try_files $uri $uri/ $uri.html @node;
+    }
+
     location @node {
-        proxy_pass http://nodeweb_host:3000;
+        set $node_upstream http://nodeweb_host:3000;
+        proxy_pass $node_upstream;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
