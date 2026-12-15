@@ -47,7 +47,8 @@ function MyBooksPage(): React.JSX.Element {
     try {
       if (editId === 0) {
         await createBook(form)
-      } else if (editId !== null) {
+      }
+      if (editId !== null && editId !== 0) {
         await updateBook(editId, form)
       }
       setEditId(null)

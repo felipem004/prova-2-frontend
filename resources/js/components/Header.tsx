@@ -1,10 +1,8 @@
 import React from 'react'
-import clientApi from '../api/_clientApi'
 
 export function Header(): React.JSX.Element {
-  const handleLogout = async () => {
+  const handleLogout = () => {
     document.cookie = 'auth_token=; path=/; max-age=0; SameSite=Strict'
-    await clientApi.get('/logout').catch(() => null)
     window.location.href = '/login.html'
   }
 

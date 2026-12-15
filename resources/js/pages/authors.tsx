@@ -50,7 +50,8 @@ function AuthorsPage(): React.JSX.Element {
     try {
       if (editId === 0) {
         await createAuthor(form)
-      } else if (editId !== null) {
+      }
+      if (editId !== null && editId !== 0) {
         await updateAuthor(editId, form)
       }
       setEditId(null)

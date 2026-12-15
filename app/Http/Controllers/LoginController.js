@@ -18,7 +18,7 @@ export default async function LoginController(request, response) {
     const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '24h' })
     response.setHeader(
         'Set-Cookie',
-        `auth_token=${token}; Path=/; Max-Age=86400; SameSite=Strict; HttpOnly`
+        `auth_token=${token}; Path=/; Max-Age=86400; SameSite=Strict`
     )
     return response.status(200).json({ userId: user.id })
 }

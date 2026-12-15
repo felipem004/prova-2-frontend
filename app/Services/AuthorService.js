@@ -8,12 +8,12 @@ async function list(page, limit) {
         offset,
         distinct: true,
     })
-    let next = null
     const data = rows
-    if (data.length > limit) {
-        next = page + 1
+    const hasNext = data.length > limit
+    if (hasNext) {
         data.pop()
     }
+    const next = hasNext ? page + 1 : null
     return { page, limit, total, next, data }
 }
 

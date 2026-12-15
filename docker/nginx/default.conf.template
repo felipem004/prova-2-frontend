@@ -12,6 +12,10 @@ server {
         return 404;
     }
 
+    location = /api/metrics {
+        return 404;
+    }
+
     location / {
         try_files $uri $uri/ $uri.html @node;
     }
