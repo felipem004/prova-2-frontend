@@ -13,7 +13,7 @@ services:
     depends_on: [nodeweb-container, nodewebsocket-container]
     networks: [edge-network]
 
-  # ── VITE COMPILER (escreve no volume; sem rede de dados) ─────────────
+  # ── VITE COMPILER (escreve no volume; sem nenhuma rede) ─────────────
   nodevitecompiler-container:
     build:
       context: .
@@ -23,7 +23,7 @@ services:
       - ./resources:/app/resources
     environment:
       - IS_CONTAINER=TRUE
-    networks: [edge-network]
+    network_mode: none
 
   # ── NODE WEB (ponte edge+data) ───────────────────────────────────────
   nodeweb-container:
