@@ -5,7 +5,7 @@
 | Integrante | Nome | RA | GitHub | O que fez |
 |---|---|---|---|---|
 | 1 | Felipe Gomes Mariano | 3225014 | https://github.com/felipem004 | Arquitetura geral, Docker, entrypoints, websocket, MCP, frontend completo (9 views React+TS) |
-| 2 | Matheus Mantovani | 1120245 | — | Models e migrations (users, books, authors, book_authors, messages); seed de dados; Services de Author e BookAuthor; Controllers do CRUD de autores e relação N×N |
+| 2 | Matheus Mantovani | 1120245 | https://github.com/Manntto | Revisão técnica contra o briefing e correções: cookie de autenticação, logout, bloqueio de `/api/metrics`, Vite sem rede, chat por sala, métricas do websocket e do Prometheus, erro de tipo no `useAxios`, remoção de `else`/`let` |
 
 ## Tema
 
@@ -64,7 +64,7 @@ E-mail: `teste@biblioteca.com` · Senha: `123456`
 | **MCP — tools/list** | `curl -s -X POST http://localhost:3003/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'` | JSON com `buscar_livros`, `listar_autores`, `ultimas_mensagens_da_sala` |
 | **MCP — tools/call** | `curl -s -X POST http://localhost:3003/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"listar_autores","arguments":{"limite":3}}}'` | JSON com 3 autores do banco |
 | **Observabilidade** | Abrir http://localhost:3002, painel "Biblioteca Observabilidade" | Gráficos de requisições/s, taxa de erro e hit rate do cache |
-| **Métricas bloqueadas** | `curl -si http://localhost:8080/metrics` | `404 Not Found` (Nginx bloqueia) |
+| **Métricas bloqueadas** | `curl -si http://localhost:8080/api/metrics` e `curl -si http://localhost:8080/metrics` | `404 Not Found` nas duas (Nginx bloqueia) |
 
 ---
 
