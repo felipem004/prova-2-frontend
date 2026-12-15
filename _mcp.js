@@ -46,10 +46,12 @@ const createServer = () => {
     return server
 }
 
-if (transport === 'stdio') {
+const startStdio = async () => {
     await createServer().connect(new StdioServerTransport())
     log(`MCP (stdio) pronto com ${tools.length} tools`)
-} else {
+}
+
+const startHttp = () => {
     const app = express()
     app.use(express.json())
     app.post('/mcp', async (request, response) => {
@@ -64,3 +66,6 @@ if (transport === 'stdio') {
     })
     app.listen(port, () => log(`MCP (http) pronto com ${tools.length} tools em http://0.0.0.0:${port}/mcp`))
 }
+
+const starters = { stdio: startStdio, http: startHttp }
+await (starters[transport] ?? startHttp)()
