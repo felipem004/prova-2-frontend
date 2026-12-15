@@ -1,8 +1,14 @@
 global:
-  scrape_interval: 5s
+  scrape_interval: 15s
+  scrape_timeout: 10s
 
 scrape_configs:
   - job_name: nodeweb
     metrics_path: /metrics
     static_configs:
       - targets: ["nodeweb_host:3000"]
+
+  - job_name: nodewebsocket
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["nodewebsocket_host:3001"]
