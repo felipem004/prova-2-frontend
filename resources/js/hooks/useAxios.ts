@@ -28,6 +28,7 @@ export function useAxios<T>(url: string | null): UseAxiosResult<T> {
       setIsLoading(false)
       return
     }
+    const requestUrl: string = url
     const controller = new AbortController()
     const request = { isPending: true }
 
@@ -35,7 +36,7 @@ export function useAxios<T>(url: string | null): UseAxiosResult<T> {
       setIsLoading(true)
       setError('')
       try {
-        const response = await clientApi.get<T>(url, { signal: controller.signal })
+        const response = await clientApi.get<T>(requestUrl, { signal: controller.signal })
         request.isPending = false
         if (isMounted.current) setData(response.data)
       } catch (err) {
