@@ -8,6 +8,7 @@ import dotenv from 'dotenv'
 import loadEvents from './utils/loadEvents.js'
 import { createPresence } from './utils/presence.js'
 import rabbit from './database/connections/rabbit.js'
+import { register } from './utils/metrics.js'
 
 dotenv.config({ quiet: true })
 
@@ -29,7 +30,16 @@ const port = Number(options.port || 3001)
 const events = await loadEvents(path.join(__dirname, 'app', 'Events'))
 if (Object.keys(events).length === 0) console.warn('Nenhum Event registrado em app/Events')
 
-const httpServer = createServer()
+// /metrics só é alcançável pela data-network (o Nginx repassa apenas /socket.io/)
+const httpServer = createServer(async (request, response) => {
+    if (request.url === '/metrics') {
+        response.setHeader('Content-Type', register.contentType)
+        response.end(await register.metrics())
+        return
+    }
+    response.statusCode = 404
+    response.end()
+})
 const io = new Server(httpServer, { serveClient: false })
 
 await rabbit.connect()
@@ -74,6 +84,11 @@ io.on('connection', (socket) => {
 await rabbit.subscribe(exchange, (event, payload) => {
     if (event === 'presence:instance') {
         presence.receive(payload)
+        return
+    }
+    const isRoomEvent = event.startsWith('chat:')
+    if (isRoomEvent) {
+        io.to(`room-${payload.bookId}`).emit(event, payload)
         return
     }
     io.emit(event, payload)
